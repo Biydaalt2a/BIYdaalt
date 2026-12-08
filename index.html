@@ -2,170 +2,89 @@
 <html lang="mn">
 <head>
 <meta charset="utf-8">
+<title>Газар зүй - интерактив сайт</title>
+<meta name="claude:search" content="Утсанд зориулсан Монгол хэлтэй газар зүйн интерактив сайт. Тив бүрийн дэлгэрэнгүй мэдээлэл, Монгол орны танилцуулга, дэлхийн рекордууд, 10 асуулттай шалгалт багтсан.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Математик</title>
 <style>
-:root{--paper:#f3f6fa;--grid:#d3deee;--ink:#14274e;--soft:#4a5a7d;--card:#fff;--mark:#ffd23f;--ok:#1f8a70;--bad:#c2410c;--line:#14274e;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0f1a33;--grid:#1c2c52;--ink:#eaf0ff;--soft:#a9b7d8;--card:#16264a;--mark:#ffd23f;--ok:#4fd1a8;--bad:#fb923c;--line:#eaf0ff}}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#0f1a33;--grid:#1c2c52;--ink:#eaf0ff;--soft:#a9b7d8;--card:#16264a;--ok:#4fd1a8;--bad:#fb923c;--line:#eaf0ff}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--ink);background-color:var(--paper);
-background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;line-height:1.55}
-main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,9vw,4rem);margin:0 0 6px;letter-spacing:-.02em}
-h1 span{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 .1em}
-.lead{margin:0 0 22px;color:var(--soft);max-width:46ch}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-nav button{font:inherit;font-weight:700;padding:9px 16px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-section{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px}
-section[hidden]{display:none}
-h2{margin:0 0 14px;font-size:1.25rem}
-.q{font-family:Georgia,serif;font-size:clamp(2rem,8vw,3rem);margin:10px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input[type=text],input[type=number],select{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:0}
-input[type=number]{width:9rem}
-.go{font:inherit;font-weight:700;padding:10px 18px;border:2px solid var(--line);border-radius:10px;background:var(--mark);color:#14274e;cursor:pointer}
-.msg{min-height:1.6em;font-weight:700;margin:10px 0 0}
-.ok{color:var(--ok)}.bad{color:var(--bad)}
-.score{color:var(--soft);margin-top:6px}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;max-width:340px}
-.keys button{font:inherit;font-size:1.2rem;font-weight:700;padding:12px 0;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer}
-.keys .op{background:var(--ink);color:var(--paper)}
-.screen{font-family:Georgia,serif;font-size:1.8rem;min-height:2.4rem;word-break:break-all;margin-top:10px}
-.formulas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.formulas div{border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--paper)}
-.formulas b{display:block}
-.formulas code{font-family:Georgia,serif;font-size:1.15rem}
-@media (prefers-reduced-motion:no-preference){.go:active,.keys button:active{transform:translateY(1px)}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#f3f7f4;--card:#fff;--tx:#17251e;--mu:#5d6b64;--ac:#2f7d5b;--ac2:#dff0e7;--bd:#d6dfd9;--ok:#2f7d5b;--no:#b4443c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#1a251f;--tx:#e8f1ec;--mu:#9bb0a5;--ac:#5fc596;--ac2:#22372c;--bd:#2c3d34;--ok:#3d9b72;--no:#c25a52}}
+:root[data-theme="dark"]{--bg:#0f1713;--card:#1a251f;--tx:#e8f1ec;--mu:#9bb0a5;--ac:#5fc596;--ac2:#22372c;--bd:#2c3d34;--ok:#3d9b72;--no:#c25a52}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+main{max-width:720px;margin:0 auto;padding:14px 14px 96px}
+.hero{background:linear-gradient(135deg,var(--ac),#1f5e8a);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.hero h1{margin:0;font-size:1.45rem}.hero p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 14px;min-height:44px}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}.chips button{white-space:nowrap;flex:0 0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:1.3rem}.card h3{margin:0 0 8px;font-size:1.05rem}
+.mu{color:var(--mu)}.sm{font-size:.85rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{background:var(--ac2);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font-size:1.05rem}.tile span{font-size:.8rem;color:var(--mu)}
+.stat{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--bd);padding:8px 0}.stat:last-child{border:0}.stat b{text-align:right}
+.bar{height:10px;background:var(--ac2);border-radius:6px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.fact{background:var(--ac2);border-radius:12px;padding:12px;margin-top:12px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.row{display:flex;gap:8px;margin-bottom:12px}.row button{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:0;font-size:.75rem;padding:6px 2px;color:var(--mu)}
+nav button span{font-size:1.35rem;line-height:1.2}nav button.on{background:var(--ac2);color:var(--ac)}
 </style>
 </head>
 <body>
 <main>
-<h1>Мате<span>матик</span></h1>
-<p class="lead">Бодлого бод, тооцоол, томьёогоо хурдан хар. Бүгд нэг хуудсан дээр.</p>
-
-<nav role="tablist" aria-label="Хэсгүүд">
-<button role="tab" aria-selected="true" data-t="practice">Бодлого</button>
-<button role="tab" aria-selected="false" data-t="calc">Тооцоолуур</button>
-<button role="tab" aria-selected="false" data-t="formulas">Томьёо</button>
-</nav>
-
-<section id="practice">
-<h2>Бодлого бодох</h2>
-<div class="row">
-<label for="kind">Үйлдэл:</label>
-<select id="kind">
-<option value="+">Нэмэх</option>
-<option value="-">Хасах</option>
-<option value="*">Үржих</option>
-<option value="/">Хуваах</option>
-<option value="mix">Холимог</option>
-</select>
-</div>
-<div class="q" id="question">…</div>
-<div class="row">
-<input type="number" id="answer" inputmode="numeric" aria-label="Хариу">
-<button class="go" id="check">Шалгах</button>
-<button class="go" id="skip" style="background:var(--card);color:var(--ink)">Алгасах</button>
-</div>
-<p class="msg" id="msg" aria-live="polite"></p>
-<p class="score" id="score">Зөв: 0 / Нийт: 0</p>
-</section>
-
-<section id="calc" hidden>
-<h2>Тооцоолуур</h2>
-<input type="text" id="expr" placeholder="Жишээ нь: (12+8)*3" aria-label="Илэрхийлэл" style="width:100%">
-<div class="screen" id="out" aria-live="polite">0</div>
-<div class="keys" id="keys"></div>
-</section>
-
-<section id="formulas" hidden>
-<h2>Хэрэгтэй томьёо</h2>
-<div class="formulas">
-<div><b>Тэгш өнцөгтийн талбай</b><code>S = a · b</code></div>
-<div><b>Тойргийн талбай</b><code>S = π r²</code></div>
-<div><b>Тойргийн урт</b><code>C = 2 π r</code></div>
-<div><b>Гурвалжны талбай</b><code>S = ½ · a · h</code></div>
-<div><b>Пифагорын теорем</b><code>a² + b² = c²</code></div>
-<div><b>Квадрат тэгшитгэл</b><code>x = (−b ± √(b²−4ac)) / 2a</code></div>
-<div><b>Дундаж хурд</b><code>v = s / t</code></div>
-<div><b>Хувь олох</b><code>x = a · p / 100</code></div>
-</div>
-</section>
+<div class="hero"><h1>🌍 Газар зүй</h1><p>Тив, Монгол орон, рекорд, шалгалт</p></div>
+<div id="view"></div>
 </main>
-
+<nav id="nav"></nav>
 <script>
-(function(){
-var tabs=document.querySelectorAll('nav button');
-function show(id){
-  tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.t===id))});
-  ['practice','calc','formulas'].forEach(function(s){document.getElementById(s).hidden=(s!==id)});
-}
-tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
-
-// Practice
-var right=0,total=0,cur=null;
-var $=function(i){return document.getElementById(i)};
-function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
-function make(){
-  var k=$('kind').value;
-  if(k==='mix'){k=['+','-','*','/'][rnd(0,3)]}
-  var a,b,ans;
-  if(k==='+'){a=rnd(10,99);b=rnd(10,99);ans=a+b}
-  else if(k==='-'){a=rnd(30,99);b=rnd(10,a);ans=a-b}
-  else if(k==='*'){a=rnd(2,12);b=rnd(2,12);ans=a*b}
-  else{b=rnd(2,12);ans=rnd(2,12);a=b*ans}
-  var sym={'+':'+','-':'−','*':'×','/':'÷'}[k];
-  cur={ans:ans};
-  $('question').textContent=a+' '+sym+' '+b+' = ?';
-  $('answer').value='';$('answer').focus();
-}
-function check(){
-  var v=$('answer').value;
-  if(v===''){$('msg').textContent='Хариугаа бичээрэй.';$('msg').className='msg bad';return}
-  total++;
-  if(Number(v)===cur.ans){right++;$('msg').textContent='Зөв! Үргэлжлүүлье.';$('msg').className='msg ok';}
-  else{$('msg').textContent='Буруу. Зөв хариу: '+cur.ans;$('msg').className='msg bad';}
-  $('score').textContent='Зөв: '+right+' / Нийт: '+total;
-  make();
-}
-$('check').addEventListener('click',check);
-$('skip').addEventListener('click',function(){$('msg').textContent='';make()});
-$('answer').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
-$('kind').addEventListener('change',function(){$('msg').textContent='';make()});
-make();
-
-// Calculator
-var expr=$('expr'),out=$('out');
-function calc(){
-  var s=expr.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'.');
-  if(!s.trim()){out.textContent='0';return}
-  if(!/^[0-9+\-*\/().%\s]+$/.test(s)){out.textContent='Зөвхөн тоо, + − × ÷ ( ) ашиглана';return}
-  try{
-    var r=Function('"use strict";return ('+s+')')();
-    out.textContent=(isFinite(r)?String(Math.round(r*1e10)/1e10):'Тооцоолох боломжгүй');
-  }catch(e){out.textContent='Илэрхийлэл буруу байна'}
-}
-expr.addEventListener('input',calc);
-var layout=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','C','+','(',')','⌫','='];
-layout.forEach(function(k){
-  var b=document.createElement('button');
-  b.type='button';b.textContent=k;
-  if('÷×−+='.indexOf(k)>-1)b.className='op';
-  b.addEventListener('click',function(){
-    if(k==='C'){expr.value=''}
-    else if(k==='⌫'){expr.value=expr.value.slice(0,-1)}
-    else if(k==='='){calc();return}
-    else{expr.value+=(k==='−'?'-':k)}
-    calc();
-  });
-  $('keys').appendChild(b);
-});
-})();
+var C={
+"Ази":{e:"🏯",a:44.6,p:4.7,n:"48",h:"Эверест (8849 м)",l:"Үхэшийн тэнгис (−430 м)",r:"Янцзы (6300 км)",c:"Хамгийн том тив. Монгол улс энд оршино.",f:"Дэлхийн хүн амын 60 орчим хувь энд амьдардаг."},
+"Африк":{e:"🦁",a:30.4,p:1.4,n:"54",h:"Килиманжаро (5895 м)",l:"Ассал нуур (−155 м)",r:"Нил (6650 км)",c:"Сахар цөл, саванна, ширэнгэн ой хосолсон.",f:"Нил мөрөн дэлхийн хамгийн урт гол гэж тооцогддог."},
+"Хойд Америк":{e:"🍁",a:24.2,p:0.6,n:"23",h:"Денали (6190 м)",l:"Үхлийн хөндий (−86 м)",r:"Миссисипи (3730 км)",c:"Агуу нуурууд, Скалийн нуруу, Ниагара хүрхрээтэй.",f:"Гренланд бол дэлхийн хамгийн том арал."},
+"Өмнөд Америк":{e:"🌴",a:17.8,p:0.44,n:"12",h:"Аконкагуа (6961 м)",l:"Лагуна дель Карбон (−105 м)",r:"Амазон (6400 км)",c:"Амазоны ширэнгэн ой, Андын нуруутай.",f:"Дэлхийн хамгийн их ус урсгадаг гол нь Амазон."},
+"Антарктид":{e:"🐧",a:14.2,p:0,n:"0",h:"Винсон (4892 м)",l:"Мөсний доорх хотгор (−2555 м)",r:"Гол байхгүй",c:"Мөсөн бүрхүүлтэй, байнгын хүн амгүй.",f:"Дэлхийн цэнгэг усны ихэнх нь энд мөс болж хадгалагддаг."},
+"Европ":{e:"🏰",a:10.2,p:0.75,n:"44",h:"Эльбрус (5642 м)",l:"Каспийн эрэг (−28 м)",r:"Волга (3530 км)",c:"Жижиг боловч хүн ам нягт, олон улстай.",f:"Урал нуруу Европыг Азиас тусгаарладаг."},
+"Австрали":{e:"🦘",a:8.5,p:0.04,n:"14 (Далайн орнуудтай)",h:"Косцюшко (2228 м)",l:"Эйр нуур (−15 м)",r:"Муррей (2508 км)",c:"Хамгийн жижиг, хамгийн хуурай суурин тив.",f:"Кенгуру зөвхөн энд байгалиараа амьдардаг."}};
+var MN=[["Нийслэл","Улаанбаатар"],["Талбай","1.56 сая км²"],["Хүн ам","3.5 сая орчим"],["Аймаг","21 аймаг, нийслэл"],["Хамгийн өндөр оргил","Хүйтэн оргил (4374 м)"],["Хамгийн том нуур","Увс нуур"],["Хамгийн гүн нуур","Хөвсгөл (262 м)"],["Хамгийн урт гол","Орхон (1124 км)"],["Алдартай говь","Говь, Их говь"],["Хөрш орнууд","Орос, Хятад"]];
+var R={uul:{t:"Уул",u:"м",d:[["Эверест",8849],["К2",8611],["Канченжунга",8586],["Лхоцзе",8516],["Макалу",8485]]},
+gol:{t:"Гол",u:"км",d:[["Нил",6650],["Амазон",6400],["Янцзы",6300],["Миссисипи",3730],["Енисей",3487]]},
+nuur:{t:"Нуур",u:"км²",d:[["Каспий",371000],["Дээд нуур",82100],["Виктория",68800],["Хурон",59600],["Мичиган",58000]]}};
+var Q=[["Дэлхийн хамгийн том тив?",["Ази","Африк","Европ"],0,"Ази 44.6 сая км² талбайтай."],
+["Хамгийн өндөр уул?",["К2","Эверест","Килиманжаро"],1,"Эверест 8849 м."],
+["Хамгийн жижиг тив?",["Европ","Антарктид","Австрали"],2,"Австрали 8.5 сая км²."],
+["Амазон гол аль тивд байдаг вэ?",["Өмнөд Америк","Африк","Ази"],0,"Амазон Өмнөд Америкт урсдаг."],
+["Сахар цөл аль тивд вэ?",["Ази","Австрали","Африк"],2,"Сахар бол Африкийн хойд хэсэгт."],
+["Монгол улсын нийслэл?",["Дархан","Улаанбаатар","Эрдэнэт"],1,"Улаанбаатар бол нийслэл."],
+["Хөвсгөл нуурын гүн хэд вэ?",["262 м","62 м","1000 м"],0,"Хөвсгөл хамгийн гүн нуур."],
+["Хүн амгүй тив аль нь вэ?",["Австрали","Антарктид","Европ"],1,"Антарктидад байнгын хүн ам байхгүй."],
+["Монголд хэдэн аймаг байдаг вэ?",["18","21","25"],1,"21 аймагтай."],
+["Хамгийн урт гол гэж тооцогддог нь?",["Нил","Волга","Орхон"],0,"Нил 6650 км."]];
+var T=[["тив","🌏","Тив"],["монгол","🇲🇳","Монгол"],["рекорд","🏔️","Рекорд"],["шалгалт","📝","Шалгалт"]];
+var tab="тив",sel="Ази",rk="uul",qi=0,sc=0,ans=null,v=document.getElementById("view"),nv=document.getElementById("nav");
+function fx(n){return n.toLocaleString("en-US")}
+function draw(){
+nv.innerHTML=T.map(function(x){return '<button class="'+(tab==x[0]?"on":"")+'" data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("");
+if(tab=="тив"){var d=C[sel];
+v.innerHTML='<div class="chips">'+Object.keys(C).map(function(k){return '<button class="'+(k==sel?"on":"")+'" data-c="'+k+'">'+C[k].e+' '+k+'</button>'}).join("")+'</div><div class="card"><h2>'+d.e+' '+sel+'</h2><div class="mu">'+d.c+'</div><div class="tiles"><div class="tile"><b>'+d.a+' сая км²</b><span>Талбай</span></div><div class="tile"><b>'+(d.p?d.p+' тэрбум':'хүн амгүй')+'</b><span>Хүн ам</span></div><div class="tile"><b>'+d.n+'</b><span>Улс орон</span></div><div class="tile"><b>'+Math.round(d.a/148.9*100)+'%</b><span>Хуурай газрын хэсэг</span></div></div><div class="stat"><span class="mu">Хамгийн өндөр</span><b>'+d.h+'</b></div><div class="stat"><span class="mu">Хамгийн нам</span><b>'+d.l+'</b></div><div class="stat"><span class="mu">Том гол</span><b>'+d.r+'</b></div><div class="bar"><i style="width:'+(d.a/44.6*100)+'%"></i></div><div class="mu sm">Ази тивтэй харьцуулсан талбай</div><div class="fact">💡 '+d.f+'</div></div>'}
+else if(tab=="монгол"){
+v.innerHTML='<div class="card"><h2>🇲🇳 Монгол улс</h2><div class="mu" style="margin-bottom:8px">Төв Азийн далайд гарцгүй орон. Уул, хээр, говь хосолсон.</div>'+MN.map(function(x){return '<div class="stat"><span class="mu">'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join("")+'<div class="fact">💡 Монгол орны газар нутгийн ихэнх хэсэг далайн түвшнээс 1000 м-ээс дээш байдаг.</div></div>'}
+else if(tab=="рекорд"){var o=R[rk],m=o.d[0][1];
+v.innerHTML='<div class="row">'+Object.keys(R).map(function(k){return '<button class="'+(k==rk?"on":"")+'" data-r="'+k+'">'+R[k].t+'</button>'}).join("")+'</div><div class="card"><h3>Дэлхийн топ 5 · '+o.t+'</h3>'+o.d.map(function(x,i){return '<div style="margin-bottom:12px"><div class="stat" style="border:0;padding:0"><span>'+(i+1)+'. '+x[0]+'</span><b>'+fx(x[1])+' '+o.u+'</b></div><div class="bar"><i style="width:'+(x[1]/m*100)+'%"></i></div></div>'}).join("")+'</div>'}
+else{
+if(qi>=Q.length){v.innerHTML='<div class="card" style="text-align:center"><div style="font-size:3rem">'+(sc>=8?"🏆":sc>=5?"👍":"📚")+'</div><h2>'+sc+' / '+Q.length+'</h2><p class="mu">'+(sc>=8?"Маш сайн, газар зүйч болжээ!":sc>=5?"Сайн байна, дахин оролд.":"Тив, Монгол хэсгийг дахин үзээд ирээрэй.")+'</p><button class="on" data-x="reset">Дахин эхлэх</button></div>';return}
+var q=Q[qi];
+v.innerHTML='<div class="card"><div class="bar" style="margin:0 0 12px"><i style="width:'+(qi/Q.length*100)+'%"></i></div><div class="mu sm">Асуулт '+(qi+1)+' / '+Q.length+' · Оноо '+sc+'</div><h3 style="font-size:1.2rem;margin-top:6px">'+q[0]+'</h3>'+q[1].map(function(o,i){var c=ans===null?"":(i==q[2]?"ok":(i==ans?"no":""));return '<button class="opt '+c+'" data-o="'+i+'">'+o+'</button>'}).join("")+(ans!==null?'<div class="fact">'+(ans==q[2]?"✅ Зөв! ":"❌ Буруу. ")+q[3]+'</div><button class="on opt" data-x="next" style="text-align:center">Дараагийн →</button>':'')+'</div>'}}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var s=b.dataset;
+if(s.t){tab=s.t;window.scrollTo(0,0)}else if(s.c){sel=s.c}else if(s.r){rk=s.r}
+else if(s.o!==undefined&&ans===null){ans=+s.o;if(ans==Q[qi][2])sc++}
+else if(s.x=="next"){qi++;ans=null}else if(s.x=="reset"){qi=0;sc=0;ans=null}
+draw()});
+draw();
 </script>
 </body>
 </html>
